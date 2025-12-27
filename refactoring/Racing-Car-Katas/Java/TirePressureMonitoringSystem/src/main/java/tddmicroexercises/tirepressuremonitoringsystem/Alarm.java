@@ -1,8 +1,7 @@
 package tddmicroexercises.tirepressuremonitoringsystem;
 
 public class Alarm {
-    private static final double LOW_PRESSURE_THRESHOLD = 17;
-    private static final double HIGH_PRESSURE_THRESHOLD = 21;
+    private static final AlarmThreshold alarmThreshold = new AlarmThreshold(17, 21);
 
     protected boolean alarmOn = false;
 
@@ -15,16 +14,12 @@ public class Alarm {
     public void check() {
         double psiPressureValue = sensor.popNextPressurePsiValue();
 
-        if (isPressureOutsideThresholdLimits(psiPressureValue)) {
+        if (alarmThreshold.isOutsideThresholdLimits(psiPressureValue)) {
             alarmOn = true;
         }
     }
 
     public boolean isAlarmOn() {
         return alarmOn;
-    }
-
-    private static boolean isPressureOutsideThresholdLimits(double psiPressureValue) {
-        return psiPressureValue < LOW_PRESSURE_THRESHOLD || psiPressureValue > HIGH_PRESSURE_THRESHOLD;
     }
 }
