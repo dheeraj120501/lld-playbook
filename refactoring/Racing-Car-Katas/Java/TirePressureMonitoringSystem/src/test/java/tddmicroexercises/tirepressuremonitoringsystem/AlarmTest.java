@@ -8,7 +8,7 @@ public class AlarmTest {
 
     @Test
     public void shouldInitiallyBeOff() {
-        Alarm alarm = new Alarm();
+        Alarm alarm = new Alarm(null);
 
         assertFalse(alarm.isAlarmOn());
     }
