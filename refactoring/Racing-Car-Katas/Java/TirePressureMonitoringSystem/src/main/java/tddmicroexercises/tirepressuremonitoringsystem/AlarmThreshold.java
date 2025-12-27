@@ -11,4 +11,7 @@ public class AlarmThreshold {
         this.highThreshold = highThreshold;
     }
 
+    public boolean isOutsideThresholdLimits(double value) {
+        return value < lowThreshold || value > highThreshold;
+    }
 }
