@@ -7,8 +7,9 @@ import org.junit.jupiter.api.Test;
 public class AlarmTest {
 
     @Test
-    public void foo() {
+    public void shouldInitiallyBeOff() {
         Alarm alarm = new Alarm();
+
         assertFalse(alarm.isAlarmOn());
     }
 }
