@@ -1,14 +1,13 @@
 package tddmicroexercises.tirepressuremonitoringsystem;
 
 public class Alarm {
-    private static final AlarmThreshold alarmThreshold = new AlarmThreshold(17, 21);
-
+    protected Sensor sensor;
+    private final AlarmThreshold alarmThreshold;
     protected boolean alarmOn = false;
 
-    protected Sensor sensor;
-
-    public Alarm(Sensor sensor) {
+    public Alarm(Sensor sensor, AlarmThreshold alarmThreshold) {
         this.sensor = sensor;
+        this.alarmThreshold = alarmThreshold;
     }
 
     public void check() {
