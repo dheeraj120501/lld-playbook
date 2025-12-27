@@ -44,7 +44,7 @@ public class AlarmTest {
         assertFalse(alarm.isAlarmOn());
     }
 
-    private static class ConstantPressureSensor extends Sensor {
+    private static class ConstantPressureSensor implements Sensor {
 
         private final double sensorValue;
 
