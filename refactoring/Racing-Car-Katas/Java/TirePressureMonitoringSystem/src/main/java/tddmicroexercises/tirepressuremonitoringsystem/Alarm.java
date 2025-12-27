@@ -1,9 +1,9 @@
 package tddmicroexercises.tirepressuremonitoringsystem;
 
 public class Alarm {
-    protected Sensor sensor;
+    private final Sensor sensor;
     private final AlarmThreshold alarmThreshold;
-    protected boolean alarmOn = false;
+    private boolean alarmOn = false;
 
     public Alarm(Sensor sensor, AlarmThreshold alarmThreshold) {
         this.sensor = sensor;
